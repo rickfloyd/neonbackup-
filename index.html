@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeonBackup — Divergence Charts</title>
+  <script src="chart.umd.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1 class="logo">NEON<span>BACKUP</span></h1>
+    <p class="subtitle">Divergence Dashboard</p>
+  </header>
+
+  <main>
+    <!-- Summary Cards -->
+    <section class="cards">
+      <div class="card">
+        <div class="card-label">Current Divergence</div>
+        <div class="card-value" id="currentDivergence">—</div>
+        <div class="card-sub">vs. baseline snapshot</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Peak Divergence</div>
+        <div class="card-value" id="peakDivergence">—</div>
+        <div class="card-sub">last 30 days</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Sources Monitored</div>
+        <div class="card-value" id="sourcesCount">—</div>
+        <div class="card-sub">active backup sources</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Avg. Daily Drift</div>
+        <div class="card-value" id="avgDrift">—</div>
+        <div class="card-sub">MB changed per day</div>
+      </div>
+    </section>
+
+    <!-- Charts Row 1 -->
+    <section class="charts-row">
+      <div class="chart-box wide">
+        <h2>Divergence Over Time</h2>
+        <p class="chart-desc">Cumulative divergence from the initial baseline snapshot (MB)</p>
+        <canvas id="divergenceLineChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Charts Row 2 -->
+    <section class="charts-row">
+      <div class="chart-box">
+        <h2>Per-Source Divergence</h2>
+        <p class="chart-desc">Total divergence by backup source (MB)</p>
+        <canvas id="divergenceBarChart"></canvas>
+      </div>
+      <div class="chart-box">
+        <h2>Divergence Breakdown</h2>
+        <p class="chart-desc">Share of divergence by change type</p>
+        <canvas id="divergenceDoughnutChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Charts Row 3 -->
+    <section class="charts-row">
+      <div class="chart-box wide">
+        <h2>Daily Delta (MB Changed)</h2>
+        <p class="chart-desc">New data written to backups each day vs. data removed</p>
+        <canvas id="divergenceDeltaChart"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>NeonBackup Divergence Dashboard · Demo data</p>
+  </footer>
+
+  <script src="charts.js"></script>
+</body>
+</html>
